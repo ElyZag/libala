@@ -2,7 +2,7 @@ import type { Answer, InvitationEventView, InvitationView } from "./invitation-t
 import { builtInTrack, eventKinds } from "./invitation-types";
 
 export const demoLinks = [
-  { token: "demo-famille", guest: "Famille Makiese", subtitle: "Mariages coutumier (dot), civil et religieux, réception" },
+  { token: "demo-famille", guest: "Famille Makiese", subtitle: "Mariage coutumier, civil, religieux et réception" },
   { token: "demo-civil", guest: "Amina", subtitle: "Mariage civil et réception" },
 ] as const;
 

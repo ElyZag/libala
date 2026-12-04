@@ -114,12 +114,14 @@ function Settings({ wedding, photos }: { wedding: WeddingDetails; photos: MediaO
 }
 
 function EventFields({ event, wedding }: { event?: Event; wedding: WeddingDetails }) {
+  const customTitle = event && event.label !== eventKinds[event.kind] ? event.label : "";
   return <>
     <input type="hidden" name="eventId" value={event?.id ?? ""} />
     <div className="form-row">
-      <label>Type<select name="kind" defaultValue={event?.kind ?? "RECEPTION"}>
+      <label>Type<select name="kind" defaultValue={event?.kind ?? ""} required>
+        <option value="" disabled>Choisir un type</option>
         {Object.entries(eventKinds).map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}</select></label>
-      <label>Titre personnalisé<input name="label" maxLength={100} defaultValue={event?.label} /></label>
+      <label>Titre personnalisé<input name="label" maxLength={100} defaultValue={customTitle} /></label>
     </div>
     <label>Date et heure locale<input name="startsAt" type="datetime-local" required
       defaultValue={event ? localInput(event.startsAt, wedding.timezone) : wedding.weddingDate.toISOString().slice(0, 10) + "T18:00"} /></label>
@@ -141,6 +143,7 @@ function Events({ wedding }: { wedding: WeddingDetails }) {
       </details>)}
     </section>
     <section className="panel"><h3><Plus size={18} /> Ajouter un événement</h3>
+      <p className="field-hint">Ajoutez uniquement les événements prévus pour ce mariage.</p>
       <ActionForm action={saveEvent.bind(null, wedding.id)} submit="Ajouter au programme" reset><EventFields wedding={wedding} /></ActionForm>
     </section>
   </div>;

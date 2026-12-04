@@ -3,7 +3,7 @@ import type { EventKind, Motif, RsvpStatus, Theme } from "@prisma/client";
 export const eventKinds = {
   CIVIL: "Le mariage civil",
   RELIGIEUX: "Le mariage religieux",
-  COUTUMIER: "Le mariage coutumier (dot)",
+  COUTUMIER: "Mariage coutumier",
   RECEPTION: "La réception",
 } satisfies Record<EventKind, string>;
 

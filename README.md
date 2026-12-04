@@ -24,7 +24,7 @@ Les deux liens publics sont disponibles dès que Next.js tourne. Ils ne nécessi
 
 | Invitation | Chemin | Programme |
 | --- | --- | --- |
-| Famille Makiese | [/i/demo-famille](http://localhost:3000/i/demo-famille) | Mariages coutumier (dot), civil et religieux, réception |
+| Famille Makiese | [/i/demo-famille](http://localhost:3000/i/demo-famille) | Mariage coutumier, civil, religieux et réception |
 | Amina | [/i/demo-civil](http://localhost:3000/i/demo-civil) | Mariage civil, réception |
 
 Nadia et David sont fictifs. Les photos de la démonstration ont été générées pour Libala. Les deux boucles instrumentales ont été composées et synthétisées pour le projet. Les réponses de démonstration sont validées sur le serveur, puis conservées dans le sessionStorage de l’onglet. Un autre navigateur ou une session indépendante reçoit une invitation sans réponse.
@@ -34,6 +34,8 @@ Nadia et David sont fictifs. Les photos de la démonstration ont été généré
 Créez un premier compte via Better Auth depuis l’environnement d’administration. Définissez LIBALA_OWNER_EMAIL, LIBALA_OWNER_NAME et LIBALA_OWNER_PASSWORD dans l’environnement de la commande, puis lancez pnpm auth:provision. Choisissez un mot de passe d’au moins douze caractères. Retirez-le de l’environnement après l’opération. Accédez ensuite à [/connexion](http://localhost:3000/connexion) pour créer un mariage.
 
 Le fuseau initial est Africa/Kinshasa. La date du mariage reste une date civile. Les heures des événements et la date limite sont interprétées dans le fuseau configuré, puis stockées sous forme d’instants. Un changement de fuseau conserve les instants des événements déjà enregistrés. La date limite est interprétée à nouveau à partir de la valeur locale affichée dans son champ.
+
+Chaque mariage commence avec un programme vide. Dans « Événements », ajoutez uniquement ceux qui sont prévus pour ce mariage. Un programme peut se limiter au mariage coutumier.
 
 Un lien est propre à un invité ou à une famille. Les réponses sont enregistrées par événement et peuvent être révisées jusqu’à la date limite. Révoquer ou régénérer un lien coupe son accès sans effacer les réponses. L’espace privé réserve une place par événement aux invitations individuelles. Une invitation familiale peut réserver jusqu’à cent places par événement.
 

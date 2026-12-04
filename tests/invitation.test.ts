@@ -12,7 +12,7 @@ test("les invitations de démonstration ont des programmes distincts et sans ét
   const family = demoInvitation("demo-famille")!;
   const civil = demoInvitation("demo-civil")!;
   assert.deepEqual(family.events.map(({ kind, label }) => [kind, label]), [
-    ["COUTUMIER", "Le mariage coutumier (dot)"],
+    ["COUTUMIER", "Mariage coutumier"],
     ["CIVIL", "Le mariage civil"],
     ["RELIGIEUX", "Le mariage religieux"],
     ["RECEPTION", "La réception"],
