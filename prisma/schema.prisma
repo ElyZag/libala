@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  weddings      Wedding[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+model Throttle {
+  key       String   @id
+  bucket    DateTime
+  count     Int
+
+  @@index([bucket])
+}
+
+enum Theme {
+  CLASSIQUE
+  ROMANTIQUE
+  CONTEMPORAIN
+}
+
+enum Motif {
+  MONOGRAMME
+  TEXTILE
+}
+
+enum EventKind {
+  CIVIL
+  RELIGIEUX
+  COUTUMIER
+  RECEPTION
+}
+
+enum InvitationKind {
+  INDIVIDUELLE
+  FAMILIALE
+}
+
+enum RsvpStatus {
+  OUI
+  NON
+}
+
+enum MediaKind {
+  PHOTO
+  AUDIO
+}
+
+model Wedding {
+  id          String       @id @default(uuid())
+  ownerId     String
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  firstName   String
+  secondName  String
+  city        String
+  weddingDate DateTime     @db.Date
+  timezone    String       @default("Africa/Kinshasa")
+  deadline    DateTime     @db.Timestamptz(3)
+  message     String
+  theme       Theme        @default(CLASSIQUE)
+  motif       Motif        @default(MONOGRAMME)
+  music       String       @default("piano")
+  coverId     String?
+  cover       Media?       @relation("Cover", fields: [coverId], references: [id], onDelete: SetNull)
+  audioId     String?
+  audio       Media?       @relation("Music", fields: [audioId], references: [id], onDelete: SetNull)
+  ogPhotoId   String?
+  ogPhoto     Media?       @relation("OgPhoto", fields: [ogPhotoId], references: [id], onDelete: SetNull)
+  ogKey       String       @unique @default(uuid())
+  ogVersion   String       @default(uuid())
+  ogText      String       @default("Nous avons le plaisir de vous inviter à célébrer notre mariage.")
+  cropX       Int          @default(50)
+  cropY       Int          @default(45)
+  createdAt   DateTime     @default(now())
+  media       Media[]      @relation("WeddingMedia")
+  events      Event[]
+  invitations Invitation[]
+
+  @@index([ownerId])
+}
+
+model Media {
+  id        String    @id @default(uuid())
+  weddingId String
+  wedding   Wedding   @relation("WeddingMedia", fields: [weddingId], references: [id], onDelete: Cascade)
+  kind      MediaKind
+  mime      String
+  name      String
+  data      Bytes
+  gallery   Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  covers    Wedding[] @relation("Cover")
+  songs     Wedding[] @relation("Music")
+  previews  Wedding[] @relation("OgPhoto")
+
+  @@index([weddingId, kind, createdAt])
+}
+
+model Event {
+  id        String            @id @default(uuid())
+  weddingId String
+  wedding   Wedding           @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  kind      EventKind
+  label     String
+  startsAt  DateTime          @db.Timestamptz(3)
+  venue     String
+  address   String
+  landmark  String
+  guests    InvitationEvent[]
+
+  @@index([weddingId, startsAt])
+}
+
+model Invitation {
+  id        String            @id @default(uuid())
+  weddingId String
+  wedding   Wedding           @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  token     String            @unique
+  guest     String
+  kind      InvitationKind
+  phone     String?
+  revokedAt DateTime?         @db.Timestamptz(3)
+  createdAt DateTime          @default(now())
+  events    InvitationEvent[]
+
+  @@index([weddingId])
+}
+
+model InvitationEvent {
+  invitationId String
+  eventId      String
+  capacity     Int
+  status       RsvpStatus?
+  seats        Int?
+  respondedAt  DateTime?  @db.Timestamptz(3)
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  event        Event      @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@id([invitationId, eventId])
+  @@index([eventId])
+}
