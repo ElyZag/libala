@@ -89,6 +89,10 @@ function Settings({ wedding, photos }: { wedding: WeddingDetails; photos: MediaO
         </div>
         <label>Portrait du couple<select name="coverId" defaultValue={wedding.coverId ?? ""}><option value="">Sans portrait</option>
           {photos.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+        {photos.length > 0 && <label className="check-label">
+          <input type="checkbox" name="publishPortraitOnWhatsApp" /> Utiliser aussi le portrait sélectionné dans l’aperçu WhatsApp public
+        </label>}
+        <p className="field-hint">Sans cette autorisation, enregistrer le portrait ne change pas la photo WhatsApp. <Link href={"/espace/" + wedding.id + "?vue=whatsapp"}>Vérifier l’aperçu WhatsApp</Link>.</p>
         <div className="form-row">
           <label>Musique<select name="music" defaultValue={wedding.music}>{Object.entries(tracks).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           <label>Fichier MP3<select name="audioId" defaultValue={wedding.audioId ?? ""}><option value="">Sélectionner un MP3</option>
@@ -157,6 +161,7 @@ function sharing(wedding: WeddingDetails, token: string) {
 function Invitations({ wedding }: { wedding: WeddingDetails }) {
   return <div className="settings-grid">
     <section className="panel"><h3>Liens personnalisés</h3>
+      <p className="field-hint">Photo WhatsApp : {wedding.ogPhotoId ? "photo personnalisée sélectionnée" : "carte Libala par défaut"}. <Link href={"/espace/" + wedding.id + "?vue=whatsapp"}>Vérifier ou modifier l’aperçu</Link>.</p>
       {!wedding.invitations.length && <p className="empty-text">Les liens apparaîtront ici dès la création d’une invitation.</p>}
       {wedding.invitations.map((invite) => <details className="admin-details" key={invite.id}>
         <summary><strong>{invite.guest}</strong><small>{invite.revokedAt ? "Lien révoqué" : invite.kind === "FAMILIALE" ? "Famille" : "Individuelle"} · {invite.events.length} événement(s)</small></summary>

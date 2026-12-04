@@ -8,7 +8,7 @@ export async function ownedWedding(id: string) {
   if (!uuidPattern.test(id)) notFound();
   const wedding = await db.wedding.findUnique({
     where: { id, ownerId: user.id },
-    select: { id: true, ownerId: true, timezone: true, weddingDate: true, coverId: true, audioId: true },
+    select: { id: true, ownerId: true, timezone: true, weddingDate: true, coverId: true, audioId: true, ogPhotoId: true },
   });
   if (!wedding) notFound();
   return wedding;

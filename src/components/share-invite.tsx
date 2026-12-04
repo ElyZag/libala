@@ -7,7 +7,7 @@ export function ShareInvite({ url, freshUrl, message, phone, reminder }: {
   url: string; freshUrl: string; message: string; phone?: string | null; reminder?: boolean;
 }) {
   const [text, setText] = useState(message);
-  const [fresh, setFresh] = useState(false);
+  const [fresh, setFresh] = useState(true);
   const [copied, setCopied] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const shareUrl = fresh ? freshUrl : url;

@@ -6,6 +6,7 @@ import { demoInvitation, restoreDemoAnswers } from "../src/lib/demo";
 import { eventDate, fromLocal, localInput, validTimezone, weddingDate } from "../src/lib/date";
 import { newToken, tokenPattern } from "../src/lib/invitations";
 import { cropPhoto, looksLikeMp3, privateMedia } from "../src/lib/media";
+import { approvedWhatsAppPortrait } from "../src/lib/whatsapp-preview";
 import { RsvpError, validateAnswers } from "../src/lib/rsvp";
 
 test("les invitations de démonstration ont des programmes distincts et sans état partagé", () => {
@@ -85,4 +86,16 @@ test("les MP3 de démonstration sont reconnus et les plages audio sont servies",
   assert.equal(response.status, 206);
   assert.equal(response.headers.get("Content-Range"), "bytes 0-31/" + data.length);
   assert.equal((await response.arrayBuffer()).byteLength, 32);
+});
+
+test("le portrait ne devient public qu’avec accord et conserve le cadrage s’il est déjà utilisé", () => {
+  assert.deepEqual(approvedWhatsAppPortrait(false, "private-portrait", null), {});
+  assert.deepEqual(approvedWhatsAppPortrait(false, "new-portrait", "public-photo"), {});
+  assert.deepEqual(approvedWhatsAppPortrait(true, "", "public-photo"), {});
+  assert.deepEqual(approvedWhatsAppPortrait(true, "public-photo", "public-photo"), {});
+  assert.deepEqual(approvedWhatsAppPortrait(true, "new-portrait", "public-photo"), {
+    ogPhotoId: "new-portrait",
+    cropX: 50,
+    cropY: 50,
+  });
 });

@@ -11,6 +11,7 @@ import { DEFAULT_TIMEZONE, fromLocal, validTimezone } from "@/lib/date";
 import { newToken, uuidPattern } from "@/lib/invitations";
 import { eventKinds } from "@/lib/invitation-types";
 import { ownedWedding } from "@/lib/weddings";
+import { approvedWhatsAppPortrait } from "@/lib/whatsapp-preview";
 
 type Result = { error?: string; success?: string };
 const clean = (min: number, max: number) => z.string().trim().min(min).max(max);
@@ -60,6 +61,8 @@ export async function saveSettings(id: string, _previous: Result, form: FormData
   const checked = settings.safeParse(Object.fromEntries(form));
   if (!checked.success) return invalid;
   const { deadline, coverId, audioId, ...data } = checked.data;
+  const publishPortrait = form.get("publishPortraitOnWhatsApp") === "on";
+  if (publishPortrait && !coverId) return { error: "Sélectionnez un portrait avant de l’utiliser dans l’aperçu WhatsApp." };
   let instant: Date;
   try { instant = fromLocal(deadline, data.timezone); } catch { return { error: "Cette heure limite n’existe pas ou est ambiguë dans le fuseau choisi." }; }
   const resources = await db.media.findMany({ where: { weddingId: id, id: { in: [coverId, audioId] } }, select: { id: true, kind: true } });
@@ -68,10 +71,13 @@ export async function saveSettings(id: string, _previous: Result, form: FormData
   if (data.music === "custom" && !audioId) return { error: "Importez et sélectionnez un MP3." };
   await db.wedding.update({
     where: { id, ownerId: wedding.ownerId },
-    data: { ...data, deadline: instant, coverId: coverId || null, audioId: audioId || null, ogVersion: randomUUID() },
+    data: {
+      ...data, deadline: instant, coverId: coverId || null, audioId: audioId || null, ogVersion: randomUUID(),
+      ...approvedWhatsAppPortrait(publishPortrait, coverId, wedding.ogPhotoId),
+    },
   });
   refresh(id);
-  return { success: "L’invitation a été enregistrée." };
+  return { success: publishPortrait ? "Invitation enregistrée. Le portrait est aussi utilisé dans l’aperçu WhatsApp." : "L’invitation a été enregistrée." };
 }
 
 export async function saveEvent(id: string, _previous: Result, form: FormData): Promise<Result> {
