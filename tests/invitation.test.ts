@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import sharp from "sharp";
+import { demoInvitation } from "../src/lib/demo";
+import { eventDate, fromLocal, localInput, validTimezone, weddingDate } from "../src/lib/date";
+import { newToken, tokenPattern } from "../src/lib/invitations";
+import { cropPhoto, looksLikeMp3, privateMedia } from "../src/lib/media";
+import { RsvpError, validateAnswers } from "../src/lib/rsvp";
+
+test("les invitations de démonstration ont des programmes distincts et sans état partagé", () => {
+  const family = demoInvitation("demo-famille")!;
+  const civil = demoInvitation("demo-civil")!;
+  assert.deepEqual(family.events.map((event) => event.kind), ["DOT", "RELIGIEUX", "RECEPTION"]);
+  assert.deepEqual(civil.events.map((event) => event.kind), ["CIVIL", "RECEPTION"]);
+  assert.notEqual(family.events[2].capacity, civil.events[1].capacity);
+  assert.equal(demoInvitation("invalide"), null);
+  assert.equal(demoInvitation("demo-famille")!.events[0].answer, undefined);
+});
+
+test("un lien privé utilise 32 octets aléatoires encodés en base64url", () => {
+  const tokens = Array.from({ length: 100 }, newToken);
+  assert.equal(new Set(tokens).size, 100);
+  assert.ok(tokens.every((token) => tokenPattern.test(token) && Buffer.from(token, "base64url").length === 32));
+});
+
+test("RSVP accepte une réponse personnelle jusqu’à la date limite incluse", () => {
+  const now = new Date("2027-08-01T10:00:00Z");
+  assert.doesNotThrow(() => validateAnswers([
+    { eventId: "dot", status: "OUI", seats: 3 }, { eventId: "reception", status: "NON", seats: 0 },
+  ], [{ id: "dot", capacity: 3 }, { id: "reception", capacity: 2 }], now, now));
+});
+
+test("RSVP refuse les places invalides, événements non attribués, doublons et réponses tardives", () => {
+  const allow = [{ id: "dot", capacity: 3 }];
+  const yes = { eventId: "dot", status: "OUI", seats: 1 } as const;
+  const deadline = new Date("2027-08-01T10:00:00Z");
+  for (const seats of [0, 4, 1.5]) assert.throws(() => validateAnswers([{ ...yes, seats }], allow, null), RsvpError);
+  assert.throws(() => validateAnswers([{ ...yes, status: "NON" }], allow, null), RsvpError);
+  assert.throws(() => validateAnswers([{ ...yes, eventId: "civil" }], allow, null), { status: 403 });
+  assert.throws(() => validateAnswers([yes, yes], allow, null), RsvpError);
+  assert.throws(() => validateAnswers([yes], allow, deadline, new Date(+deadline + 1)), { status: 409 });
+});
+
+test("les dates du mariage utilisent le fuseau choisi et rejettent les heures ambiguës", () => {
+  const startsAt = fromLocal("2027-08-14T18:30", "Africa/Kinshasa");
+  assert.equal(startsAt.toISOString(), "2027-08-14T17:30:00.000Z");
+  assert.equal(localInput(startsAt, "Africa/Kinshasa"), "2027-08-14T18:30");
+  assert.match(eventDate(startsAt.toISOString(), "Africa/Kinshasa"), /18:30/);
+  assert.equal(weddingDate("2027-08-14"), "14 août 2027");
+  assert.equal(validTimezone("Fuseau/Inconnu"), false);
+  assert.throws(() => fromLocal("2027-03-28T02:30", "Europe/Paris"), RangeError);
+  assert.throws(() => fromLocal("2027-10-31T02:30", "Europe/Paris"), RangeError);
+});
+
+test("les aperçus d’images ont une taille exacte de 1200 × 630", async () => {
+  const source = await readFile("public/demo/couple-mobile.webp");
+  for (const [x, y] of [[0, 0], [100, 100]]) {
+    const image = await sharp(await cropPhoto(source, x, y)).metadata();
+    assert.deepEqual([image.width, image.height, image.format], [1200, 630, "jpeg"]);
+  }
+  const demo = await sharp("public/demo/whatsapp.jpg").metadata();
+  assert.deepEqual([demo.width, demo.height], [1200, 630]);
+});
+
+test("les MP3 de démonstration sont reconnus et les plages audio sont servies", async () => {
+  const data = await readFile("public/demo/lueur-douce.mp3");
+  assert.ok(looksLikeMp3(data));
+  assert.equal(looksLikeMp3(Buffer.from("ceci est du texte")), false);
+  const request = new Request("https://libala.example/i/test", { headers: { Range: "bytes=0-31" } });
+  const response = privateMedia(request, { data, mime: "audio/mpeg" });
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get("Content-Range"), "bytes 0-31/" + data.length);
+  assert.equal((await response.arrayBuffer()).byteLength, 32);
+});

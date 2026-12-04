@@ -1,0 +1,103 @@
+.admin { min-height: 100svh; background: #f5f4ed; }
+.admin-header { min-height: 73px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.admin-header nav { display: flex; align-items: center; gap: 14px; font-size: .91rem; }
+.admin-header nav a { text-underline-offset: 4px; }
+.admin-header .button { min-height: 40px; padding: 8px 12px; }
+.admin-main { padding-block: 25px 75px; }
+.admin-title { margin-bottom: 25px; }
+.admin-title h1, .auth-card h1 { font: 660 clamp(2.6rem, 7vw, 5rem)/.97 var(--display); letter-spacing: -.054em; }
+.admin-title p:not(.eyebrow) { color: var(--subtle); margin-top: 8px; }
+.admin-title > .eyebrow { margin-bottom: 9px; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 17px; color: var(--subtle); font-size: .91rem; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.admin-list { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(290px, .9fr); gap: 22px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: clamp(15px, 2.2vw, 26px); min-width: 0; }
+.panel > h2, .panel > h3 { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; }
+.panel > h2 svg, .panel > h3 svg { color: var(--gold); flex: none; }
+.admin-empty { min-height: 242px; display: grid; gap: 11px; align-content: center; justify-items: start; }
+.admin-empty h2 { font: 660 clamp(1.6rem, 3.5vw, 2.6rem) var(--display); }
+.admin-empty svg { color: var(--gold); }
+.admin-empty p { color: var(--subtle); max-width: 50ch; }
+.wedding-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 11px; text-decoration: none; }
+.wedding-link p { font-size: .86rem; color: var(--subtle); margin-top: 4px; }
+.wedding-link svg { color: var(--gold); }
+.wedding-link h2 { font: 680 clamp(1.55rem, 3vw, 2.1rem)/1 var(--display); }
+.wedding-link:hover { border-color: var(--gold); }
+.dashboard-form, .share-box { display: grid; gap: 12px; margin-top: 18px; }
+.dashboard-form label, .filter-form label, .share-box label { display: grid; gap: 5px; align-content: start; min-width: 0; font-weight: 650; font-size: .88rem; }
+.dashboard-form label.check-label, .share-box label.check-label { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+.dashboard-form input:not([type="range"], [type="checkbox"], [type="radio"]), .dashboard-form select, .dashboard-form textarea, .filter-form select, .share-box textarea, .share-box input:not([type="checkbox"]) {
+  width: 100%; min-width: 0; min-height: 43px; border: 1px solid #d5d1c3; border-radius: 6px; background: #fffefa; color: var(--ink); font-weight: 450; padding: 8px 10px;
+}
+.dashboard-form textarea, .share-box textarea { resize: vertical; }
+.dashboard-form input[type="checkbox"], .share-box input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.dashboard-form input[type="range"] { width: 100%; accent-color: var(--accent); }
+.dashboard-form > .button { justify-self: start; margin-top: 3px; }
+.dashboard-form .success, .mini-form .success, .share-box .success { color: #3d612e; font-weight: 660; font-size: .9rem; }
+.dashboard-form output { color: var(--subtle); }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.admin-workspace { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 23px; align-items: start; }
+.workspace-nav { display: grid; gap: 6px; padding: 9px; border: 1px solid var(--line); background: #f9f7f0; border-radius: 8px; }
+.workspace-nav a { min-height: 44px; padding-inline: 8px; display: flex; align-items: center; gap: 9px; border-radius: 5px; color: var(--ink); text-decoration: none; font-size: .91rem; font-weight: 570; white-space: nowrap; }
+.workspace-nav a:hover, .workspace-nav [aria-current] { background: #e9eadd; color: #303925; }
+.workspace-nav [aria-current] { font-weight: 760; }
+.workspace-nav a svg { flex: none; }
+.workspace-heading { font-size: clamp(1.4rem, 3vw, 2.02rem); margin: 4px 0 14px; }
+.settings-grid, .preview-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; }
+.empty-text, .field-hint { margin-top: 9px; color: var(--subtle); font-size: .89rem; }
+.field-hint { overflow-wrap: anywhere; }
+.assignment-list, .response-list { padding: 0; margin: 14px 0 5px; list-style: none; }
+.response-list li { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 7px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.admin-details { margin-top: 11px; padding: 10px 0; border-top: 1px solid var(--line); }
+.admin-details summary { cursor: pointer; padding-block: 5px; overflow-wrap: anywhere; }
+.admin-details summary small { display: block; padding-left: 16px; color: var(--subtle); }
+.invite-assignments { border: 1px solid var(--line); border-radius: 7px; min-width: 0; margin: 0; padding: 6px 9px 9px; }
+.invite-assignments legend { padding: 0 5px; font-size: .91rem; font-weight: 660; }
+.invite-assignments > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, .36fr); align-items: center; gap: 7px; margin-bottom: 7px; }
+.compact-label { font-size: .77rem !important; }
+.share-box { margin: 10px 0 15px; padding: 12px; background: #f1f0e5; border-radius: 7px; }
+.share-actions, .management-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-actions .button, .mini-form .button { min-height: 42px; padding: 8px 10px; font-size: .82rem; }
+.mini-form { margin-top: 10px; }
+.mini-form .button { background: transparent; color: var(--ink); border-color: var(--line); }
+.mini-form.danger .button { color: #972b21; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 11px; margin: 0 0 15px; }
+.stats .panel { padding: 14px; }
+.stats p { color: var(--subtle); font-size: .89rem; }
+.stats strong { display: block; margin: 4px 0; font-size: 1.6rem; }
+.stats small { display: inline-block; font-size: .79rem; color: var(--subtle); }
+.filter-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin: 14px 0; }
+.filter-form > label { flex: 1 1 155px; }
+.filter-form .button { min-height: 43px; }
+.response-list li [data-status] { font-size: .85rem; color: var(--subtle); text-align: right; }
+.response-list li [data-status="OUI"] { color: #31562a; }
+.response-list li [data-status="NON"] { color: #963324; }
+.wa-card { margin-top: 15px; background: #ecf4e6; color: #1f2d26; border: 1px solid #d7e3cf; overflow: hidden; border-radius: 8px; }
+.wa-card img { width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; }
+.wa-card > div { padding: 11px 13px; overflow-wrap: anywhere; }
+.wa-card p { color: #43564c; font-size: .91rem; }
+.auth-page { min-height: 100svh; display: grid; grid-template-columns: minmax(340px, .83fr) minmax(0, 1.17fr); }
+.auth-main { padding: clamp(20px, 5vw, 65px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.auth-card { max-width: 470px; margin: auto 0; }
+.auth-card h1 { margin: 8px 0; }
+.auth-card > p:not(.eyebrow) { color: var(--subtle); }
+.auth-photo { background: #51553e url("/demo/couple.webp") center 48% / cover; }
+@media (max-width: 960px) {
+  .admin-workspace { grid-template-columns: 1fr; gap: 14px; }
+  .workspace-nav { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 680px) {
+  .admin-header .brand { font-size: 1.68rem; }
+  .admin-header .brand svg { width: 19px; }
+  .admin-header nav { gap: 7px; font-size: .78rem; }
+  .admin-header .button { font-size: .78rem; padding-inline: 7px; gap: 4px; }
+  .admin-header .button svg { display: none; }
+  .admin-list, .settings-grid, .preview-grid, .auth-page { grid-template-columns: minmax(0, 1fr); }
+  .workspace-nav { gap: 3px; padding: 3px; }
+  .workspace-nav a { gap: 4px; padding-inline: 6px; font-size: .81rem; }
+  .workspace-nav a svg { width: 15px; }
+  .auth-photo { display: none; }
+  .auth-card { margin: 0; }
+  .auth-main { justify-content: start; }
+}
+@media (max-width: 390px) { .form-row { grid-template-columns: 1fr; } }
