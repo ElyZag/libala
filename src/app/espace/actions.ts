@@ -1,7 +1,7 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { Prisma } from "@prisma/client";
+import { EventKind, Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -25,7 +25,7 @@ const settings = basic.extend({
   music: z.enum(["none", "piano", "strings", "custom"]), coverId: uuidOrEmpty, audioId: uuidOrEmpty,
 });
 const event = z.object({
-  eventId: uuidOrEmpty, kind: z.enum(["DOT", "CIVIL", "RELIGIEUX", "RECEPTION"]),
+  eventId: uuidOrEmpty, kind: z.enum(EventKind),
   label: clean(0, 100), startsAt: localDate, venue: clean(1, 130), address: clean(1, 220), landmark: clean(1, 260),
 });
 const invitation = z.object({

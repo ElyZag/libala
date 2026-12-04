@@ -24,7 +24,7 @@ Les deux liens publics sont disponibles dès que Next.js tourne. Ils ne nécessi
 
 | Invitation | Chemin | Programme |
 | --- | --- | --- |
-| Famille Makiese | [/i/demo-famille](http://localhost:3000/i/demo-famille) | Dot, cérémonie religieuse, réception |
+| Famille Makiese | [/i/demo-famille](http://localhost:3000/i/demo-famille) | Dot, mariages coutumier, civil et religieux, réception |
 | Amina | [/i/demo-civil](http://localhost:3000/i/demo-civil) | Mariage civil, réception |
 
 Nadia et David sont fictifs. Les photos de la démonstration ont été générées pour Libala. Les deux boucles instrumentales ont été composées et synthétisées pour le projet. Les réponses de démonstration sont validées sur le serveur, puis conservées dans le sessionStorage de l’onglet. Un autre navigateur ou une session indépendante reçoit une invitation sans réponse.

@@ -11,9 +11,15 @@ import { RsvpError, validateAnswers } from "../src/lib/rsvp";
 test("les invitations de démonstration ont des programmes distincts et sans état partagé", () => {
   const family = demoInvitation("demo-famille")!;
   const civil = demoInvitation("demo-civil")!;
-  assert.deepEqual(family.events.map((event) => event.kind), ["DOT", "RELIGIEUX", "RECEPTION"]);
+  assert.deepEqual(family.events.map(({ kind, label }) => [kind, label]), [
+    ["DOT", "La dot"],
+    ["COUTUMIER", "Le mariage coutumier"],
+    ["CIVIL", "Le mariage civil"],
+    ["RELIGIEUX", "Le mariage religieux"],
+    ["RECEPTION", "La réception"],
+  ]);
   assert.deepEqual(civil.events.map((event) => event.kind), ["CIVIL", "RECEPTION"]);
-  assert.notEqual(family.events[2].capacity, civil.events[1].capacity);
+  assert.notEqual(family.events.find((event) => event.kind === "RECEPTION")?.capacity, civil.events[1].capacity);
   assert.equal(demoInvitation("invalide"), null);
   assert.equal(demoInvitation("demo-famille")!.events[0].answer, undefined);
 });

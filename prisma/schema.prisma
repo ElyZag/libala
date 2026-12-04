@@ -94,6 +94,7 @@ enum EventKind {
   DOT
   CIVIL
   RELIGIEUX
+  COUTUMIER
   RECEPTION
 }
 
