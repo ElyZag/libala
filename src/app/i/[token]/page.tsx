@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title, description: og.text, robots, alternates: { canonical: url },
     openGraph: { type: "website", locale: "fr_FR", siteName: "Libala", title, description: og.text, url,
-      images: [{ url: og.image, width: 1200, height: 630, type: "image/jpeg", alt: "Faire-part de " + title }],
+      images: [{ url: og.image, width: 1200, height: 630, type: "image/jpeg", alt: "Invitation au mariage de " + title }],
     },
   };
 }

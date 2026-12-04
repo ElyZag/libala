@@ -71,7 +71,7 @@ export async function saveSettings(id: string, _previous: Result, form: FormData
     data: { ...data, deadline: instant, coverId: coverId || null, audioId: audioId || null, ogVersion: randomUUID() },
   });
   refresh(id);
-  return { success: "Le faire-part a été enregistré." };
+  return { success: "L’invitation a été enregistrée." };
 }
 
 export async function saveEvent(id: string, _previous: Result, form: FormData): Promise<Result> {

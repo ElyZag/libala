@@ -71,7 +71,7 @@ export function PreviewEditor({ id, title, photos, initial, action }: {
           <option value="">Carte Libala</option>{photos.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         {photo && <label className="check-label"><input type="checkbox" name="photoConsent" required defaultChecked={photo === initial.photo} key={photo} /> Cette photo peut être affichée publiquement.</label>}
         <label>Description publique<textarea name="ogText" required maxLength={220} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
-        <p className="field-hint">Décrivez le mariage. Les noms des invités et les informations privées doivent rester dans le faire-part.</p>
+        <p className="field-hint">Décrivez le mariage. Réservez les noms des invités et les détails privés à l’invitation.</p>
         <label>Cadrage horizontal <output>{x} %</output><input type="range" name="cropX" min="0" max="100" value={x} onChange={(e) => setX(Number(e.target.value))} /></label>
         <label>Cadrage vertical <output>{y} %</output><input type="range" name="cropY" min="0" max="100" value={y} onChange={(e) => setY(Number(e.target.value))} /></label>
       </ActionForm>

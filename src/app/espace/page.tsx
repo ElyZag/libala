@@ -16,7 +16,7 @@ export default async function WeddingList() {
     <div className="admin-title"><p className="eyebrow">Espace des mariés</p><h1>Mes mariages</h1></div>
     <div className="admin-list">
       <section aria-label="Mariages existants">
-        {weddings.length === 0 && <div className="panel admin-empty"><Flower2 size={37} strokeWidth={1.35} /><h2>Préparez votre premier faire-part.</h2>
+        {weddings.length === 0 && <div className="panel admin-empty"><Flower2 size={37} strokeWidth={1.35} /><h2>Préparez votre première invitation.</h2>
           <p>Ajoutez votre mariage pour choisir le thème, composer le programme et inviter vos proches.</p></div>}
         {weddings.map((wedding) => <Link className="wedding-link panel" key={wedding.id} href={"/espace/" + wedding.id}>
           <Flower2 size={28} strokeWidth={1.1} /><div><h2>{wedding.firstName} &amp; {wedding.secondName}</h2>

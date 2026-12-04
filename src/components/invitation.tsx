@@ -88,7 +88,7 @@ export function InvitationExperience({ view, token, homepage = false }: { view: 
   return <div className={"invitation theme-" + view.theme.toLowerCase() + " motif-" + view.motif.toLowerCase() + (open ? " is-open" : opening ? " is-opening" : "")}>
     <header className="site-header wrap">
       <Brand />
-      {open ? <nav aria-label="Sections du faire-part">
+      {open ? <nav aria-label="Sections de l’invitation">
         <a className="program-nav" href="#programme">Programme</a>
         <a className="nav-action" href="#confirmation">Confirmer ma présence</a>
       </nav> : <nav aria-label="Navigation principale">
@@ -101,12 +101,12 @@ export function InvitationExperience({ view, token, homepage = false }: { view: 
     {!open ? <main>
       <section className="sealed wrap" aria-labelledby="sealed-title">
         <div className="sealed-copy">
-          <div className="eyebrow"><Flower2 size={15} strokeWidth={1.5} /> Faire-part de mariage</div>
+          <div className="eyebrow"><Flower2 size={15} strokeWidth={1.5} /> Invitation de mariage</div>
           <h1 id="sealed-title"><span>{view.firstName} <i>&amp;</i></span><br />{view.secondName}</h1>
           <p className="sealed-date"><CalendarDays size={16} />{date}<span>·</span>{view.city}</p>
           <p className="guest-line">Pour <strong>{view.guest}</strong></p>
           <div className="opening-actions">
-            <button className="button" type="button" onClick={() => openInvitation(true)}><MailOpen size={19} /> Ouvrir le faire-part</button>
+            <button className="button" type="button" onClick={() => openInvitation(true)}><MailOpen size={19} /> Ouvrir l’invitation</button>
             {view.audio && <button className="text-button" type="button" onClick={() => openInvitation(false)}>Ouvrir sans musique</button>}
           </div>
           {view.audio && <p className="sound-note"><Headphones size={14} /> Une musique accompagne l’ouverture.</p>}
@@ -186,14 +186,14 @@ export function InvitationExperience({ view, token, homepage = false }: { view: 
         <RsvpForm view={view} token={token} />
       </section>
     </main>}
-    {open && view.audio && <aside className="audio-controls" aria-label="Musique du faire-part">
+    {open && view.audio && <aside className="audio-controls" aria-label="Musique de l’invitation">
       <button type="button" onClick={togglePlayback} className={blocked ? "audio-retry" : ""} aria-label={playing ? "Mettre la musique en pause" : blocked ? "Activer la musique" : "Lire la musique"}>
         {playing ? <Pause size={17} /> : blocked ? <Music2 size={17} /> : <Play size={17} />}
         {blocked && !playing && <span>Activer la musique</span>}
       </button>
       <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? "Rétablir le son" : "Couper le son"}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
     </aside>}
-    <footer className="site-footer wrap"><Brand /><span>{view.demo ? "Faire-part de démonstration" : view.firstName + " & " + view.secondName}</span>
+    <footer className="site-footer wrap"><Brand /><span>{view.demo ? "Invitation de démonstration" : view.firstName + " & " + view.secondName}</span>
       {view.demo && <span className="footer-note"><AudioLines size={15} /> Kinshasa, RDC</span>}
     </footer>
   </div>;

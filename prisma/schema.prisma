@@ -91,7 +91,6 @@ enum Motif {
 }
 
 enum EventKind {
-  DOT
   CIVIL
   RELIGIEUX
   COUTUMIER

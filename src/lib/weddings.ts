@@ -13,5 +13,3 @@ export async function ownedWedding(id: string) {
   if (!wedding) notFound();
   return wedding;
 }
-
-export const dashboardViews = ["faire-part", "evenements", "invites", "reponses", "whatsapp"] as const;

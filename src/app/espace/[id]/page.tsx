@@ -1,5 +1,5 @@
 import type { Event, Prisma } from "@prisma/client";
-import { CalendarDays, ChevronLeft, ClipboardCheck, Images, Mail, MessageCircle, Plus, Users } from "lucide-react";
+import { CalendarDays, ChevronLeft, ClipboardCheck, Mail, MessageCircle, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
@@ -9,13 +9,12 @@ import { absolute } from "@/lib/config";
 import { eventDate, localInput, weddingDate } from "@/lib/date";
 import { db } from "@/lib/db";
 import { eventKinds, themes, tracks } from "@/lib/invitation-types";
-import { dashboardViews, ownedWedding } from "@/lib/weddings";
+import { ownedWedding } from "@/lib/weddings";
 import { createInvitation, deleteEvent, manageLink, manageMedia, saveEvent, savePreview, saveSettings } from "../actions";
 
 const viewMenu = [
-  { id: "faire-part", label: "Faire-part", icon: Images },
-  { id: "evenements", label: "Événements", icon: CalendarDays },
   { id: "invites", label: "Invitations", icon: Users },
+  { id: "evenements", label: "Événements", icon: CalendarDays },
   { id: "reponses", label: "Réponses", icon: ClipboardCheck },
   { id: "whatsapp", label: "Aperçu WhatsApp", icon: MessageCircle },
 ] as const;
@@ -37,8 +36,8 @@ export default async function WeddingDashboard({ params, searchParams }: {
   const wedding = await db.wedding.findUnique({ where: { id, ownerId: owned.ownerId }, include: dashboardInclude });
   if (!wedding) notFound();
   const query = await searchParams;
-  const active = dashboardViews.find((view) => view === query.vue) ?? "faire-part";
-  const activeMenu = viewMenu.find((item) => item.id === active)!;
+  const activeMenu = viewMenu.find((item) => item.id === query.vue) ?? viewMenu[0];
+  const active = activeMenu.id;
   const title = wedding.firstName + " & " + wedding.secondName;
   const photos = wedding.media.filter((media) => media.kind === "PHOTO");
   return <main className="admin-main wrap">
@@ -49,9 +48,14 @@ export default async function WeddingDashboard({ params, searchParams }: {
         <Link key={view} href={"/espace/" + id + "?vue=" + view} aria-current={active === view ? "page" : undefined}><Icon size={19} />{label}</Link>)}</nav>
       <div className="workspace-content">
         <h2 className="workspace-heading">{activeMenu.label}</h2>
-        {active === "faire-part" && <Settings wedding={wedding} photos={photos} />}
+        {active === "invites" && <>
+          <details className="invitation-settings">
+            <summary>Personnaliser l’invitation</summary>
+            <Settings wedding={wedding} photos={photos} />
+          </details>
+          <Invitations wedding={wedding} />
+        </>}
         {active === "evenements" && <Events wedding={wedding} />}
-        {active === "invites" && <Invitations wedding={wedding} />}
         {active === "reponses" && <Responses wedding={wedding} filter={query.statut} eventId={query.evenement} />}
         {active === "whatsapp" && <PreviewEditor id={id} title={title} photos={photos} action={savePreview.bind(null, id)}
           initial={{ photo: wedding.ogPhotoId ?? "", text: wedding.ogText, x: wedding.cropX, y: wedding.cropY }} />}
@@ -63,8 +67,8 @@ export default async function WeddingDashboard({ params, searchParams }: {
 function Settings({ wedding, photos }: { wedding: WeddingDetails; photos: MediaOption[] }) {
   const songs = wedding.media.filter((media) => media.kind === "AUDIO");
   return <div className="settings-grid">
-    <section className="panel"><h3>Invitation</h3>
-      <ActionForm action={saveSettings.bind(null, wedding.id)} submit="Enregistrer le faire-part">
+    <section className="panel"><h3>Contenu de l’invitation</h3>
+      <ActionForm action={saveSettings.bind(null, wedding.id)} submit="Enregistrer l’invitation">
         <div className="form-row">
           <label>Premier prénom<input name="firstName" defaultValue={wedding.firstName} required maxLength={45} /></label>
           <label>Second prénom<input name="secondName" defaultValue={wedding.secondName} required maxLength={45} /></label>
@@ -155,7 +159,7 @@ function Invitations({ wedding }: { wedding: WeddingDetails }) {
         <summary><strong>{invite.guest}</strong><small>{invite.revokedAt ? "Lien révoqué" : invite.kind === "FAMILIALE" ? "Famille" : "Individuelle"} · {invite.events.length} événement(s)</small></summary>
         <ul className="assignment-list">{invite.events.map((item) => <li key={item.eventId}>{item.event.label} · {item.capacity} place(s)</li>)}</ul>
         {!invite.revokedAt && <ShareInvite key={invite.token} {...sharing(wedding, invite.token)} phone={invite.phone}
-          message={"Bonjour " + invite.guest + " ! Voici votre faire-part pour le mariage de " + wedding.firstName + " et " + wedding.secondName + "."} />}
+          message={"Bonjour " + invite.guest + " ! Voici votre invitation au mariage de " + wedding.firstName + " et " + wedding.secondName + "."} />}
         <div className="management-actions">
           {!invite.revokedAt && <ActionForm action={manageLink.bind(null, wedding.id)} submit="Révoquer le lien" className="mini-form danger">
             <input type="hidden" name="invitationId" value={invite.id} /><input type="hidden" name="operation" value="revoke" />

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import sharp from "sharp";
-import { demoInvitation } from "../src/lib/demo";
+import { demoInvitation, restoreDemoAnswers } from "../src/lib/demo";
 import { eventDate, fromLocal, localInput, validTimezone, weddingDate } from "../src/lib/date";
 import { newToken, tokenPattern } from "../src/lib/invitations";
 import { cropPhoto, looksLikeMp3, privateMedia } from "../src/lib/media";
@@ -12,8 +12,7 @@ test("les invitations de démonstration ont des programmes distincts et sans ét
   const family = demoInvitation("demo-famille")!;
   const civil = demoInvitation("demo-civil")!;
   assert.deepEqual(family.events.map(({ kind, label }) => [kind, label]), [
-    ["DOT", "La dot"],
-    ["COUTUMIER", "Le mariage coutumier"],
+    ["COUTUMIER", "Le mariage coutumier (dot)"],
     ["CIVIL", "Le mariage civil"],
     ["RELIGIEUX", "Le mariage religieux"],
     ["RECEPTION", "La réception"],
@@ -22,6 +21,14 @@ test("les invitations de démonstration ont des programmes distincts et sans ét
   assert.notEqual(family.events.find((event) => event.kind === "RECEPTION")?.capacity, civil.events[1].capacity);
   assert.equal(demoInvitation("invalide"), null);
   assert.equal(demoInvitation("demo-famille")!.events[0].answer, undefined);
+});
+
+test("la démo reprend une réponse à la dot sur le mariage coutumier", () => {
+  const { events } = demoInvitation("demo-famille")!;
+  const legacy = { eventId: "dot", status: "OUI", seats: 2 } as const;
+  const current = { eventId: "coutumier", status: "NON", seats: 0 } as const;
+  assert.deepEqual(restoreDemoAnswers(JSON.stringify([legacy]), events), [{ ...legacy, eventId: "coutumier" }]);
+  assert.deepEqual(restoreDemoAnswers(JSON.stringify([legacy, current]), events), [current]);
 });
 
 test("un lien privé utilise 32 octets aléatoires encodés en base64url", () => {

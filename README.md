@@ -1,6 +1,6 @@
 # Libala
 
-Libala réunit un faire-part de mariage, un programme adapté à chaque invité et le suivi des confirmations. L’application est en français. Elle utilise Next.js, TypeScript, PostgreSQL, Prisma et Better Auth.
+Libala réunit une invitation de mariage, un programme adapté à chaque invité et le suivi des confirmations. L’application est en français. Elle utilise Next.js, TypeScript, PostgreSQL, Prisma et Better Auth.
 
 ## Démarrer en développement
 
@@ -24,7 +24,7 @@ Les deux liens publics sont disponibles dès que Next.js tourne. Ils ne nécessi
 
 | Invitation | Chemin | Programme |
 | --- | --- | --- |
-| Famille Makiese | [/i/demo-famille](http://localhost:3000/i/demo-famille) | Dot, mariages coutumier, civil et religieux, réception |
+| Famille Makiese | [/i/demo-famille](http://localhost:3000/i/demo-famille) | Mariages coutumier (dot), civil et religieux, réception |
 | Amina | [/i/demo-civil](http://localhost:3000/i/demo-civil) | Mariage civil, réception |
 
 Nadia et David sont fictifs. Les photos de la démonstration ont été générées pour Libala. Les deux boucles instrumentales ont été composées et synthétisées pour le projet. Les réponses de démonstration sont validées sur le serveur, puis conservées dans le sessionStorage de l’onglet. Un autre navigateur ou une session indépendante reçoit une invitation sans réponse.
@@ -84,7 +84,7 @@ Les tests couvrent les programmes de démonstration, la génération des jetons,
 
 1. Vérifier la réponse HTTP avec curl -I http://libala.e-studio.africa/i/demo-famille. Elle doit rediriger vers l’URL HTTPS. Pour une préproduction, remplacez le domaine par son origine.
 2. Récupérer le HTML avec curl -fsS -A 'WhatsApp/2.25' https://libala.e-studio.africa/i/demo-famille. Dans le head initial, contrôler og:title, og:description, og:image et og:url. Télécharger le JPEG désigné par og:image sans cookie et vérifier le code 200, le type image/jpeg et les dimensions 1200 × 630. Répéter avec un lien de test privé et vérifier l’absence de données invité dans les métadonnées.
-3. Partager le lien de démo dans WhatsApp vers une discussion de test, avec l’aperçu activé. Vérifier la photo, les prénoms et la description. Ouvrir le faire-part depuis la discussion sur un Android d’entrée de gamme et dans le navigateur intégré. Essayer l’ouverture avec musique, la pause et l’ouverture sans musique.
+3. Partager le lien de démo dans WhatsApp vers une discussion de test, avec l’aperçu activé. Vérifier la photo, les prénoms et la description. Ouvrir l’invitation depuis la discussion sur un Android d’entrée de gamme et dans le navigateur intégré. Essayer l’ouverture avec musique, la pause et l’ouverture sans musique.
 4. Enregistrer une réponse, la modifier, puis vérifier le récapitulatif. Refaire le contrôle avec /i/demo-civil dans une autre session. Pour vérifier la persistance côté serveur, répéter le parcours avec une invitation de test créée depuis l’espace privé et vérifier le total par événement dans l’onglet « Réponses ».
 5. En cas d’aperçu ancien après une retouche, enregistrer l’aperçu, ouvrir « Invitations » et cocher « Utiliser un lien actualisé pour l’aperçu ». Le lien ajoute la version courante et l’image possède une nouvelle URL. La durée du cache de WhatsApp dépend du client. Pour un essai réellement neuf, privilégier un nouveau lien invité de test.
 

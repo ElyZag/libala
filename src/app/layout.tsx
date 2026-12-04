@@ -7,8 +7,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Libala · Faire-part de mariage", template: "%s · Libala" },
-  description: "Des faire-part de mariage électroniques et des confirmations, réunis au même endroit.",
+  title: { default: "Libala · Invitation de mariage", template: "%s · Libala" },
+  description: "Créez une invitation de mariage et suivez les confirmations de vos invités.",
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {

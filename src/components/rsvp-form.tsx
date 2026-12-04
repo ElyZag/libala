@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Check, CheckCircle2, Send } from "lucide-react";
+import { restoreDemoAnswers } from "@/lib/demo";
 import type { Answer, InvitationView } from "@/lib/invitation-types";
 
 function subscribe(callback: () => void) {
@@ -14,10 +15,7 @@ export function RsvpForm({ view, token }: { view: InvitationView; token: string 
   const raw = useSyncExternalStore(subscribe, () => {
     try { return view.demo ? window.sessionStorage.getItem(storageKey) : null; } catch { return null; }
   }, () => null);
-  let demoSaved: Answer[] = [];
-  if (raw) {
-    try { demoSaved = JSON.parse(raw); } catch { /* An outdated local draft can be replaced. */ }
-  }
+  const demoSaved = restoreDemoAnswers(raw, view.events);
   const [saved, setSaved] = useState<Answer[] | null>(null);
   const [draft, setDraft] = useState<Record<string, Answer>>({});
   const [editing, setEditing] = useState(false);

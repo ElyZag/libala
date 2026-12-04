@@ -1,8 +1,8 @@
-import type { InvitationEventView, InvitationView } from "./invitation-types";
+import type { Answer, InvitationEventView, InvitationView } from "./invitation-types";
 import { builtInTrack, eventKinds } from "./invitation-types";
 
 export const demoLinks = [
-  { token: "demo-famille", guest: "Famille Makiese", subtitle: "Dot, mariages coutumier, civil et religieux, réception" },
+  { token: "demo-famille", guest: "Famille Makiese", subtitle: "Mariages coutumier (dot), civil et religieux, réception" },
   { token: "demo-civil", guest: "Amina", subtitle: "Mariage civil et réception" },
 ] as const;
 
@@ -15,7 +15,6 @@ export const demoPhotos = [
 export const demoOgText = "Retrouvez-nous à Kinshasa pour célébrer notre mariage, le 14 août 2027.";
 
 const events: Omit<InvitationEventView, "capacity">[] = [
-  { id: "dot", kind: "DOT", label: eventKinds.DOT, startsAt: "2027-08-13T14:00:00+01:00", venue: "Maison familiale", address: "Avenue de l’OUA, Ngaliema, Kinshasa", landmark: "Prendre l’entrée côté jardin." },
   { id: "coutumier", kind: "COUTUMIER", label: eventKinds.COUTUMIER, startsAt: "2027-08-13T16:00:00+01:00", venue: "Maison familiale", address: "Avenue de l’OUA, Ngaliema, Kinshasa", landmark: "Rendez-vous dans la cour familiale." },
   { id: "civil", kind: "CIVIL", label: eventKinds.CIVIL, startsAt: "2027-08-14T10:00:00+01:00", venue: "Maison communale de la Gombe", address: "Boulevard du 30 Juin, Gombe, Kinshasa", landmark: "Rendez-vous devant l’entrée principale." },
   { id: "eglise", kind: "RELIGIEUX", label: eventKinds.RELIGIEUX, startsAt: "2027-08-14T15:00:00+01:00", venue: "Paroisse Sainte-Anne", address: "Avenue de la Mission, Gombe, Kinshasa", landmark: "L’entrée se trouve près du clocher." },
@@ -35,6 +34,20 @@ export function demoInvitation(token: string): InvitationView | null {
     cover: { src: "/demo/couple.webp", responsive: true },
     gallery: demoPhotos, audio: builtInTrack("piano"),
     events: events.filter((event) => isFamily || ["civil", "reception"].includes(event.id))
-      .map((event) => ({ ...event, capacity: isFamily ? (event.id === "dot" ? 3 : 4) : 1 })),
+      .map((event) => ({ ...event, capacity: isFamily ? 4 : 1 })),
   };
+}
+
+export function restoreDemoAnswers(raw: string | null, events: InvitationEventView[]): Answer[] {
+  if (!raw) return [];
+  try {
+    const answers: Answer[] = JSON.parse(raw);
+    const byEvent = new Map(answers.map((answer) => [answer.eventId, answer]));
+    return events.flatMap(({ id }) => {
+      const answer = byEvent.get(id) ?? (id === "coutumier" ? byEvent.get("dot") : undefined);
+      return answer ? [{ ...answer, eventId: id }] : [];
+    });
+  } catch {
+    return [];
+  }
 }
